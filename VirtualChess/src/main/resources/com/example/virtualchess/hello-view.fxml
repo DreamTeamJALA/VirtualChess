@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.virtualchess.HelloController"
+      stylesheets="@styles.css">
+
+  <padding>
+    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+  </padding>
+
+  <!-- Change alignment here to CENTER -->
+  <HBox spacing="20" alignment="CENTER">
+
+    <!-- VBox for row numbers -->
+    <VBox spacing="0" alignment="CENTER_RIGHT">
+      <StackPane prefWidth="10" prefHeight="120">
+        <Text text="8" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="100">
+        <Text text="7" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="100">
+        <Text text="6" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="100">
+        <Text text="5" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="100">
+        <Text text="4" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="100">
+        <Text text="3" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="100">
+        <Text text="2" styleClass="row-label" />
+      </StackPane>
+      <StackPane prefWidth="10" prefHeight="80">
+        <Text text="1" styleClass="row-label" />
+      </StackPane>
+    </VBox>
+
+    <!-- VBox for column letters and board -->
+    <VBox spacing="0" alignment="TOP_CENTER">
+
+      <!-- HBox for column letters (a-h) above the board -->
+      <HBox spacing="0" alignment="CENTER" prefHeight="60">
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="a" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="b" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="c" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="d" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="e" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="f" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="g" styleClass="column-label" />
+        </StackPane>
+        <StackPane prefWidth="105" prefHeight="60">
+          <Text text="h" styleClass="column-label" />
+        </StackPane>
+      </HBox>
+
+      <GridPane fx:id="gridPane" alignment="CENTER" hgap="2" vgap="2" />
+    </VBox>
+
+    <!-- VBox for history and messages -->
+    <VBox spacing="10" id="historyBox" alignment="CENTER">
+      <Label text="Move History" />
+      <ListView fx:id="moveHistoryListView"
+                minWidth="200"
+                maxHeight="300"/>
+
+      <Label text="Capture History" alignment="CENTER"/>
+
+      <HBox spacing="10" alignment="CENTER">
+        <VBox spacing="5" alignment="CENTER">
+          <Label text="White" />
+          <ListView fx:id="whiteCapturesListView"
+                    minWidth="80"
+                    maxHeight="150"/>
+        </VBox>
+        <VBox spacing="5" alignment="CENTER">
+          <Label text="Black" />
+          <ListView fx:id="blackCapturesListView"
+                    minWidth="80"
+                    maxHeight="150"/>
+        </VBox>
+      </HBox>
+
+      <Label text="Game Messages" />
+      <TextArea fx:id="gameMessagesTextArea"
+                minWidth="200"
+                maxHeight="250"
+                editable="false"/>
+
+      <MenuBar>
+        <menus>
+          <Menu text="   Game Menu  ">
+            <MenuItem text="Restart" onAction="#handleRestartGame" />
+            <MenuItem text="End Game" onAction="#handleEndGame" />
+
+            <Menu text="Special Moves">
+              <MenuItem text="En Passant" onAction="#handleEnPassant" />
+              <MenuItem text="Castling" onAction="#handleCastling" />
+              <MenuItem text="Pawn Promotion" onAction="#handlePawnPromotion" />
+            </Menu>
+            <MenuItem text="User Guide" onAction="#openUserGuide"/>
+          </Menu>
+        </menus>
+      </MenuBar>
+
+    </VBox>
+  </HBox>
+
+  <HBox spacing="20" alignment="CENTER" id="timersBox">
+    <Label fx:id="whiteTimerLabel" text="White: 00:00"/>
+    <Label fx:id="blackTimerLabel" text="Black: 00:00"/>
+  </HBox>
+</VBox>

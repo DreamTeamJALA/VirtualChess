@@ -1,0 +1,170 @@
+/* Import font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Root style: Using a space-themed background gradient */
+.root {
+    -fx-font-family: 'Orbitron', sans-serif;
+    /* Dark gradient resembling a galactic background */
+    -fx-background-color: linear-gradient(to bottom, #000428, #004e92);
+
+       -fx-background-image: url("video/spacee.gif");
+       -fx-background-size: cover;
+       -fx-background-repeat: no-repeat;
+
+
+}
+
+/* MenuBar with a semi-transparent cosmic glow */
+.menu-bar {
+    -fx-background-color: rgba(0, 255, 255, 0.2);
+    -fx-padding: 10 20 10 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 10, 0, 0, 0);
+}
+
+/* Menus: White text with a cosmic glow */
+.menu {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: transparent;
+    -fx-padding: 0 15 0 15;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 5, 0, 0, 0);
+}
+
+/* Hover effect to resemble neon-like cosmic feel */
+.menu:hover {
+    -fx-text-fill: #00ffff;
+    -fx-background-color: rgba(0, 255, 255, 0.2);
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* MenuItems: White text, subtle shadow, reactive on hover */
+.menu-item {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 3, 0, 0, 0);
+}
+
+.menu-item:hover {
+    -fx-text-fill: #ff00ff;
+    -fx-background-color: rgba(255, 0, 255, 0.2);
+}
+
+/* Separator in menus */
+.menu-separator {
+    -fx-background-color: #ffffff;
+    -fx-padding: 5 0 5 0;
+}
+
+/* Smooth transitions for menus and items */
+.menu, .menu-item {
+    -fx-transition: background-color 0.3s, text-fill 0.3s;
+}
+
+.menu-bar .menu, .menu-bar .menu-item {
+    -fx-transition: -fx-background-color 0.3s, -fx-text-fill 0.3s;
+}
+
+/* Chessboard styling */
+#gridPane {
+    -fx-pref-width: 600px;
+    -fx-pref-height: 600px;
+}
+
+/* History box with a semi-transparent panel resembling a control panel in a spaceship */
+#historyBox {
+    -fx-pref-width: 250px;
+    /* Slightly more cosmic feel: use a subtle bluish translucent background */
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-border-color: rgba(0, 255, 255, 0.5);
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.75), 10, 0, 0, 0);
+}
+
+/* Labels inside historyBox: bright white text with a starry glow */
+#historyBox Label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.8), 2, 0, 0, 0);
+}
+
+/* ListView and TextArea inside historyBox: resembling futuristic panels */
+#historyBox ListView, #historyBox TextArea {
+    -fx-control-inner-background: rgba(255, 255, 255, 0.9);
+    -fx-text-fill: #000000;
+    -fx-border-color: #00ffff;
+    -fx-border-width: 1;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-font-size: 14px;
+}
+
+/* Pieces: White or grey with a slight glow */
+.piece {
+    -fx-font-size: 24px;
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.8), 5, 0, 0, 0);
+}
+
+/* Glow effect on Menus to fit the astronautic theme */
+.menu {
+    -fx-effect: dropshadow(gaussian, rgba(0,255,255,0.8), 10, 0, 0, 0);
+}
+
+.menu:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,255,255,1.0), 15, 0, 0, 0);
+}
+
+/* Row labels: white text with subtle glow, resembling numbering on a spaceship control panel */
+.row-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.5), 5, 0, 0, 0);
+}
+
+/* Column labels: similar style to row labels */
+.column-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.5), 5, 0, 0, 0);
+}
+
+.timer-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,255,255,0.8), 10, 0.5, 0, 0);
+    -fx-background-color: rgba(0,0,0,0.6);
+    -fx-padding: 5;
+    -fx-background-radius: 5;
+}
+/* Neon effect for board cells (rectangles inside each StackPane of the grid) */
+#gridPane StackPane > Rectangle {
+    /* Retain the original fill color but add a neon stroke */
+    -fx-stroke: #004e92; /* Cyan stroke for a neon look */
+    -fx-stroke-width: 2;
+
+    /* Add a subtle glow effect */
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 255, 0.2), 10, 0.5, 0, 0);
+}
+
+/* Improved styling for pieces */
+/* Style for pieces with a neon effect. */
+.piece {
+    -fx-font-size: 60px; /* Increase size for greater impact */
+    -fx-fill: #ffffff;   /* Keep the pieces white for good contrast */
+
+    /* Add neon glow effect */
+    -fx-effect: dropshadow(one-pass-box, rgba(0,255,255,0.8), 10, 0.5, 0, 0);
+
+    /* Optionally, adjust the opacity to soften the brightness */
+    -fx-opacity: 0.95;
+}
